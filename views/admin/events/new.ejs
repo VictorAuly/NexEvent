@@ -1,0 +1,48 @@
+<%- include ('../../partials/header.ejs') %>
+    <%- include ('../../partials/navbar.ejs') %>
+        <div class="container">
+            
+            
+                <div class="titulo-pagina">
+                    <h2>Novo Evento</h2>
+                </div>
+                <div class="Formulario">
+
+                    <form method="post" action="/event/save" enctype="multipart/form-data">
+
+                        <input class="form-control" type="text" name="title"
+                            placeholder="Defina o titulo do seu evento"><br>
+
+                        <textarea class="form-control" placeholder="Escreva a descrição do seu evento aqui" name="body"
+                            id="event"></textarea><br>
+
+                        <label for="dataEvento">Escolha uma data:</label>
+                        <input type="date" id="dataEvento" name="date"><br>
+
+                        <label>Local:</label>
+                        <input type="text" name="location"><br>
+
+                        <label for="banner">Banner do evento (opcional):</label>
+                        <input type="file" name="banner" accept="image/*"><br>
+                        
+                        <button class="btn-success">Cadastrar</button>
+
+                    </form>
+
+                </div>
+            
+        </div>
+        <%- include ('../../partials/footer.ejs') %>
+
+            <script src="/tinymce/tinymce.min.js"></script>
+            <script>
+
+                tinymce.init({//configurando o tiny para deixar o meu textarea do article poderoso 
+                    selector: '#event',
+                    language: 'pt_BR',
+                    plugins: [
+                        'advlist autolink link image lists print preview hr searchreplace wordcount fullscreen insertdatetime media save table paste emoticons'
+                    ]
+                })
+
+            </script>

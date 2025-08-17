@@ -1,0 +1,13 @@
+<nav class="navbar">
+    <a class="nav" href="/">
+        <img src="/img/NexEvent_Logo.png" alt="Logo da NexEvent">
+    </a>
+
+    <div style="margin-left: auto;">
+        <% if (user) { %>
+            <a class="btn btn-danger" href="/logout">Logout (<%= user.name || user.usuario %>)</a>
+        <% } else { %>
+            <a class="btn btn-success" href="/login">Login</a>
+        <% } %>
+    </div>
+</nav>

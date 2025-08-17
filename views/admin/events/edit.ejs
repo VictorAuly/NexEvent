@@ -1,0 +1,58 @@
+<%- include ('../../partials/header.ejs') %>
+    <%- include ('../../partials/navbar.ejs') %>
+        <div class="container">
+
+
+            <div class="titulo-pagina">
+                <h2>Editar Evento</h2>
+            </div>
+            <div class="Formulario">
+
+                <form method="post" action="/event/update" enctype="multipart/form-data">
+
+                    <input type="hidden" name="id" value="<%= event.id %>">
+                    <input class="form-control" type="text" name="title" value="<%= event.title %>"
+                        placeholder="Defina o título do seu evento"><br>
+
+                    <textarea class="form-control" name="body" id="event"><%= event.body %></textarea><br>
+
+                    <% const dataFormatada=event.date ? new Date(event.date).toISOString().substring(0,10) : '' %>
+                        <input type="date" id="dataEvento" name="date" value="<%= dataFormatada %>"><br>
+
+
+                        <input type="text" name="location" value="<%= event.location %>"><br>
+
+
+
+                        <% if (event.banner) { %>
+                            <div style="margin-bottom: 10px;">
+                                <p>Banner atual:</p>
+                                <img src="/<%= event.banner %>" alt="Banner do evento"
+                                    style="max-width: 300px; border-radius: 8px;">
+                            </div>
+                            <% } %>
+
+                                <label for="banner">Banner do evento (opcional):</label>
+                                <input type="file" name="banner" accept="image/*"><br>
+
+                                <button class="btn-success">Editar</button>
+
+                </form>
+
+            </div>
+
+        </div>
+        <%- include ('../../partials/footer.ejs') %>
+
+            <script src="/tinymce/tinymce.min.js"></script>
+            <script>
+
+                tinymce.init({//configurando o tiny para deixar o meu textarea do article poderoso 
+                    selector: '#event',
+                    language: 'pt_BR',
+                    plugins: [
+                        'advlist autolink link image lists print preview hr searchreplace wordcount fullscreen insertdatetime media save table paste emoticons'
+                    ]
+                })
+
+            </script>

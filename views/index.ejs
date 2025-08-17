@@ -1,0 +1,45 @@
+<%- include('partials/header.ejs') %>
+
+<body>
+    <%- include('partials/navbar.ejs') %>
+
+    <div class="container">
+        <h2 class="titulo-pagina">PRÓXIMOS EVENTOS</h2>
+        <hr>
+
+        <% if (events.length > 0) { %>
+            <% events.forEach(event => { %>
+                <div class="evento-card">
+                    <% if (event.banner) { %>
+                        <div class="evento-imagem">
+                            <img src="/<%= event.banner %>" alt="<%= event.title %>">
+                        </div>
+                    <% } else { %>
+                        <div class="evento-imagem"
+                            style="width: 180px; height: 120px; display: flex; align-items: center; justify-content: center; background: #eee; border-radius: 8px;">
+                            <span style="color: #666;">Sem banner</span>
+                        </div>
+                    <% } %>
+
+                    <div class="evento-info">
+                        <h3><%= event.title %></h3>
+                        <p>📍 <strong><%= event.location %></strong></p>
+                        <p>📌 <a href="#">Como chegar?</a></p>
+                        <div class="botoes">
+                            <a href="/event/<%= event.id %>" class="btn btn-dark">Ver mais »</a>
+
+                            <% if (user) { %>
+                                <a href="/event/<%= event.id %>/lista" class="btn btn-secondary">👤 Inserir nome na lista</a>
+                            <% } %>
+                            
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <p>Nenhum evento disponível no momento.</p>
+        <% } %>
+    </div>
+</body>
+
+<%- include('partials/footer.ejs') %>

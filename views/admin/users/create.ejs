@@ -1,0 +1,26 @@
+<%- include ("../../partials/header.ejs") %>
+<%- include ("../../partials/navbar2.ejs") %>
+
+<div class="auth-container">
+  <h2>Criação de Usuário</h2>
+  <form action="/register" method="POST">
+    
+    <label for="nome">Nome:</label>
+    <input type="text" id="nome" name="name" placeholder="Nome" required>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" placeholder="email@exemplo.com" required>
+
+    <label for="senha">Senha:</label>
+    <input type="password" id="senha" name="password" placeholder="********" required>
+
+    <button type="submit">Registrar</button>
+  </form>
+  <div class="auth-toggle">
+    Já tem uma conta? <a href="/login">Faça login</a>
+  </div>
+</div>
+
+
+
+<%- include ("../../partials/footer.ejs") %>

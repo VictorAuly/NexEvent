@@ -1,0 +1,57 @@
+<%- include ('../../partials/header.ejs') %>
+    <%- include ('../../partials/navbar.ejs') %>
+
+        <div class="container">
+            <div class="titulo-pagina">
+                <h2>Eventos</h2>
+            </div>
+            <a class="btn-success" href="/admin/events/new">Criar novo evento</a>
+            <br>
+
+            <table class="table">
+                <thead><!-- cabeçalho da tabela-->
+                    <tr><!-- linha da tabela -->
+                        <th>Banner</th><!-- coluna -->
+                        <th>Nome do Evento</th>
+                        <th>Local</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <br>
+                <tbody>
+                    <% if (events.length > 0) { %>
+                        <% events.forEach(event => { %>
+                            <tr>
+                                <td>
+                                    <% if (event.banner) { %>
+                                        <img src="/<%= event.banner %>" width="100" height="60"
+                                            style="object-fit: cover;">
+                                        <% } else { %>
+                                            Sem banner
+                                            <% } %>
+                                </td>
+                                <td>
+                                    <%= event.title %>
+                                </td>
+                                <td>
+                                    <%= event.location %>
+                                </td>
+                                <td>
+                                    <a href="/admin/events/edit/<%= event.id %>" class="btn-warning">Editar</a>
+                                    <a href="/admin/events/report/<%= event.id %>/pdf" class="btn-primary" target="_blank">Relatório</a>
+                                    <form action="/event/delete" method="POST" style="display:inline;">
+                                        <input type="hidden" name="id" value="<%= event.id %>">
+                                        <a type="submit" class="btn-danger">Excluir</a>
+                                    </form>
+                                </td>
+                            </tr>
+                            <% }); %>
+                                <% } else { %>
+                                    <tr>
+                                        <td colspan="4">Nenhum evento cadastrado ainda.</td>
+                                    </tr>
+                                    <% } %>
+                </tbody>
+            </table>
+        </div>
+        <%- include ('../../partials/footer.ejs') %>
